@@ -2,11 +2,30 @@ from __future__ import annotations
 
 import random
 from collections.abc import Sequence
-from typing import Literal, TypeAlias, cast
+from typing import Literal, cast
 
 from macrograd.engine import Value
 
 type Activation = Literal["tanh", "relu"]
+
+
+def softmax(logits: list[Value]) -> list[Value]:
+    counts = [logit.exp() for logit in logits]
+    denom = sum(counts)
+    out = [c / denom for c in counts]
+    return out
+
+
+def cross_entropy(logits: list[Value], target: int) -> Value:
+    m = max(logit.data for logit in logits)
+    exps = [(logit - m).exp() for logit in logits]
+    lse = sum(exps, start=Value(0.0)).log() + m
+    return lse - logits[target]
+
+
+def batch_cross_entropy(batch_logits: list[list[Value]], targets: list[int]) -> Value:
+    losses = [cross_entropy(z, t) for z, t in zip(batch_logits, targets)]
+    return sum(losses, start=Value(0.0)) * (1 / len(losses))
 
 
 class Module:
