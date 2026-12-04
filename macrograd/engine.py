@@ -91,7 +91,7 @@ class Value:
         out = Value(math.log(x), (self,), "log")
 
         def _backward() -> None:
-            self.grad += (1 / out.data) * out.grad
+            self.grad += (1 / self.data) * out.grad
 
         out._backward = _backward
         return out
@@ -119,16 +119,19 @@ class Value:
     def backward(self) -> None:
         topo: list[Value] = []
         visited: set[Value] = set()
-
-        def build_topo(v: Value) -> None:
-            if v not in visited:
-                visited.add(v)
-                for child in v._prev:
-                    build_topo(child)
+        stack = [(self, False)]
+        while stack:
+            v, processed = stack.pop()
+            if processed:
                 topo.append(v)
+                continue
+            if v in visited:
+                continue
+            visited.add(v)
+            stack.append((v, True))
+            for child in v._prev:
+                stack.append((child, False))
 
-        build_topo(self)
-
-        self.grad = 1.0
-        for node in reversed(topo):
-            node.backward()
+        self.grad = 1
+        for v in reversed(topo):
+            v._backward()

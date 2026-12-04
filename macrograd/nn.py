@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import random
 from collections.abc import Sequence
+from math import cos, pi
 from typing import Literal, cast
 
 from macrograd.engine import Value
@@ -26,6 +27,12 @@ def cross_entropy(logits: list[Value], target: int) -> Value:
 def batch_cross_entropy(batch_logits: list[list[Value]], targets: list[int]) -> Value:
     losses = [cross_entropy(z, t) for z, t in zip(batch_logits, targets)]
     return sum(losses, start=Value(0.0)) * (1 / len(losses))
+
+
+# emulate cosin decay for generating the learning rate
+def cos_decay(step: int, total_steps: int) -> float:
+    step = min(step, total_steps)
+    return 0.5 * (1 + cos(pi * step / total_steps))
 
 
 class Module:
