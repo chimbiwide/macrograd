@@ -58,14 +58,14 @@ def get_dataset(
         X, y = make_classification(
             n_samples=n_samples,
             n_features=2,
-            n_redundent=0,
+            n_redundant=0,
             n_informative=2,
             n_clusters_per_class=1,
             flip_y=0.1,
             random_state=seed,
         )
     elif name == "xor":
-        X = rng.uniform(-1, -1, size=(n_samples, 2))
+        X = rng.uniform(-1, 1, size=(n_samples, 2))
         y = ((np.floor(X[:, 0]) + np.floor(X[:, 1])) % 2 != 0).astype(int)
     elif name == "checkerboard":
         # Clean 3x3 alternating grid

@@ -2,6 +2,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from numpy.core.multiarray import ndarray
 
+from macrograd.engine import Value
 from macrograd.nn import MLP
 
 

@@ -16,26 +16,32 @@ Datasets = [
     "quantiles",
     "noisy_linear",
     "xor",
-    "checkboard",
+    "checkerboard",
     "spirals",
     "hard_spirals",
-    "checkboard_4x4",
+    "checkerboard_4x4",
     "bullseye_4",
     "pinwheel_8",
 ]
 
+Hard_Datasets = [
+    "bullseye_4",
+    "checkerboard_4x4",
+    "checkerboard",
+    "hard_spirals",
+    "pinwheel_8",
+]
 
-# init the model
-model = create_model(2, 2, 16, 2, "tanh")
-print(model)
-print("Number of Parameters: ", len(model.parameters()))
-
+Very_Hard_Datasets = [
+    "pinwheel_8",
+    "hard_spirals",
+]
 
 # now train
-STEPS = 100
+STEPS = 600
 
-for dataset in Datasets:
-    model = create_model(2, 2, 16, 2, "tanh")
+for dataset in Very_Hard_Datasets:
+    model = create_model(2, 3, 32, 2, "tanh")
     X, y = get_dataset(dataset)
     plot_dataset(X, y, dataset)
     train(X, y, model, STEPS, dataset)

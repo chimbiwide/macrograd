@@ -47,4 +47,6 @@ def train(
         for p in model.parameters():
             p.data -= lr * p.grad
 
-        print(f"Training {dataset} | Step {i} | Learning ")
+        print(
+            f"Training {dataset} | Step {i} | Loss: {ce_loss} | Learning Rate: {lr} | Accuracy: {accuracy}"
+        )
